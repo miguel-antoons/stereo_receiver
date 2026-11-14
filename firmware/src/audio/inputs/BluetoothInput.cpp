@@ -6,7 +6,7 @@
 #include "config/Config.hpp"
 
 struct BluetoothInput::Impl {
-    audio_tools::A2DPStream a2dp;
+    A2DPStream a2dp;
     A2DPNoVolumeControl no_volume_control;
     std::function<void(float)> on_volume_changed;
     bool running = false;
@@ -27,9 +27,9 @@ struct BluetoothInput::Impl {
 
 BluetoothInput::Impl* BluetoothInput::Impl::self_ = nullptr;
 
-BluetoothInput::BluetoothInput() = default;
+BluetoothInput::BluetoothInput() : p_(std::make_unique<Impl>()) {}
 
-BluetoothInput::~BluetoothInput() = default;
+BluetoothInput::~BluetoothInput() { end(); }
 
 auto BluetoothInput::begin() -> bool {
     auto cfg = p_->a2dp.defaultConfig(audio_tools::RX_MODE);
@@ -50,7 +50,7 @@ void BluetoothInput::end() {
 
 auto BluetoothInput::isActive() const -> bool { return p_->running; }
 
-auto BluetoothInput::stream() -> audio_tools::AudioStream& { return p_->a2dp; }
+auto BluetoothInput::stream() -> AudioStream& { return p_->a2dp; }
 
 void BluetoothInput::setRemoteVolume(float volume) { p_->a2dp.setVolume(volume); }
 

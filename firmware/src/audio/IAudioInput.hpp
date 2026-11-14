@@ -4,7 +4,7 @@
 
 #include "AudioTools.h"
 
-enum class AudioSourceType { Bluetooth, Wifi, Optical, Jack, Usb };
+enum class AudioSourceType : std::uint8_t { Bluetooth, Wifi, Optical, Jack, Usb };
 
 class IAudioInput {
 public:
