@@ -1,5 +1,7 @@
 #pragma once
 
+#include <functional>
+
 #include "AudioTools.h"
 
 enum class AudioSourceType { Bluetooth, Wifi, Optical, Jack, Usb };
@@ -13,4 +15,10 @@ public:
     virtual auto name() const -> const char* = 0;
     virtual auto isActive() const -> bool = 0;  // e.g. BT peer connected
     virtual auto stream() -> audio_tools::AudioStream& = 0;
+    virtual void setRemoteVolume(float volume) {
+        (void)volume;
+    }  // push the receiver volume to the source
+    virtual void setOnVolumeChanged(std::function<void(float)> callback) {
+        (void)callback;
+    }  // subscribe to volume changes coming from the source
 };

@@ -14,7 +14,7 @@ public:
     void run();
     void setVolume(float volume);
     void toggleMute();
-    auto volume() -> float;
+    auto volume() -> float { return this->volume_.volume(); };
 
 private:
     std::unique_ptr<IAudioOutput> output_;  // I2sStreamOutput (any I2S DAC)
@@ -25,6 +25,8 @@ private:
     bool muted_{false};
     float volume_before_mute_{0.0F};
 
+    void setVolume_(float volume);
+    void setVolumeFromRemote_(float volume) { this->setVolume_(volume); };
     static void audioTask_(void* app_ptr);
     static void uiTask_(void* app_ptr);
 };

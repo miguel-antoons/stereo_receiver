@@ -45,6 +45,7 @@ void App::setup() {
         this->copier_.begin(this->volume_, input.stream());
     });
     auto bt_input = std::make_unique<BluetoothInput>();
+    bt_input->setOnVolumeChanged([this](float volume) { this->setVolumeFromRemote_(volume); });
     inputs_.registerInput(std::move(bt_input));
 
     if (!inputs_.select(AudioSourceType::Bluetooth)) {
@@ -72,7 +73,12 @@ void App::run() {
     }
 }
 
-void App::setVolume(float volume) { this->volume_.setVolume(volume); }
+void App::setVolume(float volume) {
+    this->setVolume_(volume);
+    if (auto* input = this->inputs_.active()) {
+        input->setRemoteVolume(volume);
+    }
+}
 
 void App::toggleMute() {
     if (this->muted_) {
@@ -85,4 +91,9 @@ void App::toggleMute() {
     }
 }
 
-auto App::volume() -> float { return this->volume_.volume(); }
+void App::setVolume_(float volume) {
+    if (volume > 0 && this->muted_) {
+        this->muted_ = false;
+    }
+    this->volume_.setVolume(volume);
+}

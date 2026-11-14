@@ -16,5 +16,7 @@ constexpr uint8_t DELAY_MS_M = 10;
 
 constexpr float INITAL_GAIN = 0.8F;
 
+constexpr uint8_t A2DP_MAX_VOLUME = 127;  // AVRCP absolute volume range is 0..127
+
 constexpr uint16_t DEFAULT_DMA_DESC = 6;     // number of DMA buffers
 constexpr uint16_t DEFAULT_DMA_FRAME = 240;  // frames per DMA buffer
