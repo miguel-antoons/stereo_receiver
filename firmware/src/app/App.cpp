@@ -6,7 +6,6 @@
 #include <freertos/projdefs.h>
 
 #include <cstdint>
-#include <memory>
 
 #include "app/InputManager.hpp"
 #include "audio/inputs/BluetoothInput.hpp"
@@ -51,6 +50,8 @@ struct App::Impl {
 };
 
 App::App() : p_(std::make_unique<Impl>()) {}
+
+App::~App() = default;
 
 void App::setup() {
     p_->output = std::make_unique<I2sStreamOutput>();  // any I2S DAC; volume is software-only

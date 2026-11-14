@@ -5,7 +5,7 @@
 class App {
 public:
     App();
-    ~App() = default;
+    ~App();
     void setup();
     void run();
     void setVolume(float volume);
