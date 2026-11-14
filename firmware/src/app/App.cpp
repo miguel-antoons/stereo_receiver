@@ -1,5 +1,7 @@
 #include "App.hpp"
 
+#include <AudioTools/CoreAudio/Analysis/VolumeStream.h>
+#include <AudioTools/CoreAudio/StreamCopy.h>
 #include <esp32-hal-log.h>
 #include <freertos/FreeRTOS.h>
 #include <freertos/idf_additions.h>
@@ -15,8 +17,8 @@
 
 struct App::Impl {
     std::unique_ptr<IAudioOutput> output;  // I2sStreamOutput (any I2S DAC)
-    audio_tools::VolumeStream volume;      // software volume, output = output_ stream
-    audio_tools::StreamCopy copier;        // pulls from the active input's stream
+    VolumeStream volume;                   // software volume, output = output_ stream
+    StreamCopy copier;                     // pulls from the active input's stream
     InputManager inputs;
     std::vector<std::unique_ptr<IControl>> controls;
     bool muted{false};
